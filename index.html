@@ -426,9 +426,13 @@ html.ipad .tegn{font-size:14px;margin-bottom:8px}
 html.ipad .sonefakta{font-size:14px}
 /* kolonneoverskrift: fast øverst, mørk og tydelig */
 html.ipad .lhode{top:calc(var(--sat) + var(--toppvis,0px))!important;transition:top .22s ease;z-index:4;
-  font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--tekst);background:var(--flate);
+  font-size:13.5px;font-weight:900;letter-spacing:0;color:var(--tekst);background:var(--flate);
   padding:10px 7px 7px 9px;margin:0 0 4px;border-bottom:2px solid var(--tekst);box-shadow:0 -6px 0 var(--flate)}
-html.ipad .lhode span{line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip}
+/* 08.12.2026: titlene var for svake i Safari – samme farge som brødteksten (tvunget), fetere, ingen bokstavavstand,
+   og titlene over tallkolonnene (Lok., Prog., Salg, CC, Linjer) høyrejustert så de slutter over tallene */
+html.ipad .lhode span{line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip;
+  color:var(--tekst)!important;-webkit-text-fill-color:var(--tekst);opacity:1!important;font-weight:900}
+html.ipad .lhode>:nth-child(n+5){text-align:right!important}
 /* stående: Nr · OLFI · Vare · Lok. · Salg uka · CC · klasse · pilene */
 html.ipad .lhode>:nth-child(1),html.ipad .lrad>:nth-child(1),html.ipad .lhode>:nth-child(5),html.ipad .lrad>:nth-child(5),
 html.ipad .lhode>:nth-child(7),html.ipad .lrad>:nth-child(7),html.ipad .lhode>:nth-child(10),html.ipad .lrad>:nth-child(10){display:none!important}
@@ -841,14 +845,14 @@ Object.assign(TEKST.no, {str:"Størrelse", strK:"Kompakt", strN:"Normal", strS:"
  ingenDeling2:"<b>Prøv i denne rekkefølgen:</b> 1) <b>Last ned likevel</b> og sjekk at {f} ligger i OneDrive › BBS- Drift-Terminal - Plukkrekkefølge. 2) Kom den ikke: <b>Kopier rekkefølgen</b>, send teksten til PC-en (f.eks. Teams til deg selv) og lagre den der som {f} i Terminal-mappa. 3) Eller åpne Plukkbrett i Safari og lagre derfra.",
  lastNed:"Last ned likevel", mNedlastetIpad:"Nedlastingen er startet. Sjekk at <b>{f}</b> ligger i OneDrive › BBS- Drift-Terminal - Plukkrekkefølge. Kom den ikke: trykk <b>Lagre rekkefølge</b> og velg <b>Kopier rekkefølgen</b>.",
  mKopiertIpad:"Rekkefølgen er kopiert. Send teksten til PC-en (f.eks. Teams til deg selv) og lagre den som <b>{f}</b> i Terminal-mappa."});
-Object.assign(TEKST.pl, {str:"Rozmiar", strK:"Kompaktowy", strN:"Normalny", strS:"Duży", hLokK:"Lok.", hProgK:"Progn.", hSalgK:"Sprzed.", hCCK:"CC", hLinjerK:"Linie", salgFuK:"Sprz. poprz. tydz.",
+Object.assign(TEKST.pl, {str:"Rozmiar", strK:"Kompaktowy", strN:"Normalny", strS:"Duży", hLokK:"Lok.", hProgK:"Progn.", hSalgK:"Sprz.", hCCK:"CC", hLinjerK:"Linie", salgFuK:"Sprz. poprz. tydz.",
  legTekstIpad:"Przytrzymaj palec na towarze, aby go przeciągnąć, albo użyj strzałek. Dotknij towaru, aby zobaczyć więcej opcji.",
  ja:"tak", nei:"nie", lDiag:"Ten widok: menu udostępniania {a} · udostępnianie pliku {b}",
  ingenDelingT:"Brak menu udostępniania", ingenDeling:"Ten widok (np. aplikacja OneDrive) nie może otworzyć menu udostępniania, a pobrany stąd plik często nie trafia do folderu Terminal.",
  ingenDeling2:"<b>Spróbuj po kolei:</b> 1) <b>Pobierz mimo to</b> i sprawdź, czy {f} jest w OneDrive › BBS- Drift-Terminal - Plukkrekkefølge. 2) Jeśli go nie ma: <b>Kopiuj kolejność</b>, wyślij tekst na komputer (np. Teams do siebie) i zapisz go tam jako {f} w folderze Terminal. 3) Albo otwórz Plukkbrett w Safari i zapisz stamtąd.",
  lastNed:"Pobierz mimo to", mNedlastetIpad:"Pobieranie rozpoczęte. Sprawdź, czy <b>{f}</b> jest w OneDrive › BBS- Drift-Terminal - Plukkrekkefølge. Jeśli go nie ma: naciśnij <b>Zapisz kolejność</b> i wybierz <b>Kopiuj kolejność</b>.",
  mKopiertIpad:"Kolejność skopiowana. Wyślij tekst na komputer (np. Teams do siebie) i zapisz go jako <b>{f}</b> w folderze Terminal."});
-Object.assign(TEKST.uk, {str:"Розмір", strK:"Компактний", strN:"Звичайний", strS:"Великий", hLokK:"Лок.", hProgK:"Прогн.", hSalgK:"Продаж", hCCK:"CC", hLinjerK:"Рядки", salgFuK:"Прод. мин. тиж.",
+Object.assign(TEKST.uk, {str:"Розмір", strK:"Компактний", strN:"Звичайний", strS:"Великий", hLokK:"Лок.", hProgK:"Прогн.", hSalgK:"Прод.", hCCK:"CC", hLinjerK:"Рядки", salgFuK:"Прод. мин. тиж.",
  legTekstIpad:"Утримуйте палець на товарі, щоб перетягнути його, або користуйтеся стрілками. Торкніться товару для інших дій.",
  ja:"так", nei:"ні", lDiag:"Цей перегляд: меню «Поділитися» {a} · надсилання файлу {b}",
  ingenDelingT:"Меню «Поділитися» недоступне", ingenDeling:"Цей перегляд (напр. застосунок OneDrive) не може відкрити меню «Поділитися», а завантажений звідси файл часто не потрапляє в папку Terminal.",
