@@ -1633,14 +1633,14 @@ $("lagre").onclick = () => {
     ${Object.keys(lagtTil).length ? `<p class="melding ok" style="margin:0">${t("lLagtTil",{n:Object.keys(lagtTil).length, l:Object.keys(lagtTil).filter(o => vare[o]).map(o => esc(vare[o].olfi + " " + vare[o].navn)).join(", ")})}</p>` : ""}
     <p style="margin:0">${ed.length ? t("lNy",{n:ed.length}) : t("lIngen")}</p>
     ${ed.length ? `<ol class="liste" style="list-style:none;padding:0">${liste}${ed.length > 40 ? `<li>${t("lFlere",{n:ed.length - 40})}</li>` : ""}</ol>` : ""}
-    <ol class="steg">${["lSteg1","lSteg2","lSteg3","lSteg4"].map(k => `<li>${t(k,{navn:esc(`REKKEFØLGE ${data.kjede} UKE ${data.uke} ${data.aar}`)})}</li>`).join("")}</ol>
+    <ol class="steg">${["lSteg1","lSteg2","lSteg3","lSteg4"].map(k => `<li>${t(k,{navn:esc(rkNavn())})}</li>`).join("")}</ol>
     ${IPAD ? (() => { const s = delingStotte(); return `<p style="margin:0;font-size:13px;color:var(--demp)">${esc(t("lDiag",{a:t(s.share ? "ja" : "nei"), b:t(s.filer ? "ja" : "nei")}))}</p>`; })() : ""}
     <div class="linje"><button class="k hoved" id="lagreNa">${t("lFil")}</button><button class="k" id="kopierNa">${t("lKopier")}</button><button class="k lenke" id="avbryt">${t("avbryt")}</button></div>`;
   $("ark").hidden = false;
   $("avbryt").onclick = lukkArk;
   $("kopierNa").onclick = () => { lukkArk(); kopier(); };
   $("lagreNa").onclick = async () => {
-    const tekst = JSON.stringify(rekkefolge(), null, 1), filnavn = `REKKEFØLGE ${data.kjede} UKE ${data.uke} ${data.aar}.json`;
+    const tekst = JSON.stringify(rekkefolge(), null, 1), filnavn = rkNavn() + ".json";
     lukkArk();
     try {
       const hvordan = await lagreFil(filnavn, tekst);
@@ -1659,7 +1659,11 @@ $("lagre").onclick = () => {
 // deling (iPad: «Arkiver i Filer» › OneDrive) eller vanlig nedlasting som siste utvei.
 /* 08.12.2026: iPad – delingsmenyen med fila (Arkiver i Filer › OneDrive › Terminal-mappa) først.
    I OneDrive-appen sa siden «lastet ned» uten at fila kom fram, så på iPad lastes det ikke ned uten at brukeren velger det. */
+/* 08.12.2026 (kveld): Safari på iPad klarte ikke «Arkiver i Filer» med Ø i filnavnet («couldn't be copied … doesn't exist»).
+   Fila heter derfor REKKEFOLGE … (bare ASCII). «Les inn» på PC godtar både REKKEFOLGE og REKKEFØLGE. */
+function rkNavn(){ return `REKKEFOLGE ${data.kjede} UKE ${data.uke} ${data.aar}`.normalize("NFD").replace(/[^\x20-\x7E]/g, ""); }
 function lagFil(navn, tekst, type){ try { return new File([tekst], navn, {type}); } catch(e){ return null; } }
+let delerFil = null;   // fila som deles holdes i minnet til delingen er ferdig (iOS leser den etter at menyen er åpnet)
 function delingStotte(){
   let filer = false;
   try { const f = lagFil("test.json", "{}", "application/json"), f2 = lagFil("test.json", "{}", "text/plain");
@@ -1669,10 +1673,12 @@ function delingStotte(){
 async function delFil(filnavn, tekst){
   if (typeof navigator.share !== "function") return false;
   for (const type of ["application/json", "text/plain"]){
-    const f = lagFil(filnavn, tekst, type); if (!f) return false;
-    if (navigator.canShare && !navigator.canShare({files:[f]})) continue;
+    if (navigator.canShare){ const prove = lagFil(filnavn, tekst, type); if (!prove || !navigator.canShare({files:[prove]})) continue; }
+    const f = lagFil(filnavn, tekst, type); if (!f) return false;   // lages rett før share
+    delerFil = f;
     try { await navigator.share({files:[f]}); return true; }   // bare fila – tittel/tekst kan bli en ekstra .txt i «Arkiver i Filer»
     catch(err){ if (err && err.name === "AbortError") throw err; return false; }
+    finally { setTimeout(() => { if (delerFil === f) delerFil = null; }, 120000); }   // slippes først 2 min etter at delingen er ferdig
   }
   return false;
 }
@@ -1706,7 +1712,7 @@ async function lagreFil(filnavn, tekst){
 }
 async function kopier(){
   const tekst = JSON.stringify(rekkefolge());
-  try { await navigator.clipboard.writeText(tekst); melding(t(IPAD ? "mKopiertIpad" : "mKopiert",{f:esc(`REKKEFØLGE ${data.kjede} UKE ${data.uke} ${data.aar}.json`)}), "ok"); }
+  try { await navigator.clipboard.writeText(tekst); melding(t(IPAD ? "mKopiertIpad" : "mKopiert",{f:esc(rkNavn() + ".json")}), "ok"); }
   catch(e){ const m = melding(t("mKopierManuelt"), ""); const ta = document.createElement("textarea"); ta.value = tekst; ta.rows = 4; ta.style.width = "100%"; m.appendChild(ta); ta.select(); }
 }
 $("kopier").onclick = kopier;
