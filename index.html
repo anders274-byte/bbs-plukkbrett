@@ -10,9 +10,9 @@
 <link rel="icon" type="image/png" href="ikon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Plukkbrett">
-<meta name="theme-color" content="#006D47">
+<meta name="theme-color" content="#FFFFFF">
 <title>Plukkbrett</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
@@ -399,6 +399,15 @@ html.ipad{--sat:max(env(safe-area-inset-top,0px),24px)}
 html.ipad body{padding-top:var(--sat);margin-top:0}
 html.ipad body::before{height:var(--sat);background:var(--flate);z-index:10}
 html.ipad .topp{top:var(--sat)}
+/* 08.12.2026 (kveld): fra hjem-skjerm-ikonet (fullskjerm) la statuslinja seg oppå kolonnetitlene. Statuslinja er nå
+   «default» (siden starter under den), og i fullskjerm styres båndet bare av safe area: toppen og den faste
+   kolonneoverskriften starter på env(safe-area-inset-top). Vanlig Safari og OneDrive-appen er uendret. */
+@media (display-mode: standalone){
+  html.ipad{--sat:env(safe-area-inset-top,0px)}
+  html.ipad body{padding-top:env(safe-area-inset-top,0px)}
+  html.ipad .topp{top:env(safe-area-inset-top,0px)}
+  html.ipad .lhode{top:calc(env(safe-area-inset-top,0px) + var(--toppvis,0px))!important}
+}
 html.ipad .topp{padding-block:6px 0;transition:transform .22s ease}
 html.ipad.topp-skjult .topp{transform:translateY(-115%)}
 html.ipad .rad1{gap:8px}
