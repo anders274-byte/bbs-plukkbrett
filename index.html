@@ -417,6 +417,15 @@ html.ipad .k{min-height:var(--knapp);padding:6px 14px;font-size:var(--fsk);borde
 html.ipad .k.tema{min-width:44px;padding:0 10px;font-size:20px}
 html.ipad .menyknapp{font-size:22px;padding:0 12px}
 html.ipad .sprakvalg button{min-height:var(--knapp);min-width:44px;font-size:15px}
+/* 18.12.2026: tydelig lagre-boks på iPad – stor skrift, nummererte steg og filnavnet */
+html.ipad .ipadlagre{border:3px solid var(--gronn);background:var(--flate2);border-radius:14px;padding:16px 18px;display:grid;gap:12px}
+html.ipad .ipadlagre h3{margin:0;font-size:23px}
+html.ipad .ipadlagre .filrad{font-size:17px;color:var(--demp)}
+html.ipad .ipadlagre .filnavn{display:block;margin-top:4px;font-size:21px;font-weight:800;color:var(--tekst);background:var(--flate);border:1px solid var(--linje);
+  border-radius:8px;padding:8px 12px;word-break:break-word;-webkit-user-select:text;user-select:text}
+html.ipad .ipadlagre ol{margin:0;padding-left:34px;display:grid;gap:14px;font-size:21px;line-height:1.35}
+html.ipad .ipadlagre ol li::marker{font-weight:800;color:var(--gronn)}
+html.ipad .ipadlagre .pc{margin:0;font-size:16px;color:var(--demp)}
 html.ipad .faner{margin-top:4px}
 html.ipad .fane{font-size:calc(var(--fsk) + 1px);min-height:var(--knapp);padding:8px 14px 9px}
 html.ipad .fane small{font-size:14px}
@@ -905,6 +914,32 @@ Object.assign(TEKST.en, {
  iSteg4:"On the PC: <b>Les inn fra plukkbrett</b>.",
  mLagretIpad:"<b>{f}</b> is saved in OneDrive (My Files). Now move it: <b>OneDrive app › ⋯ on the file › Move › BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>. Then <b>Les inn fra plukkbrett</b> on the PC.",
  ingenDeling2:"<b>Try in this order:</b> 1) Open Plukkbrett from the <b>home screen icon</b> (Safari) and save from there. 2) <b>Download anyway</b> and move {f} to OneDrive › BBS- Drift-Terminal - Plukkrekkefølge › iPad. 3) <b>Copy the order</b>, send the text to the PC (e.g. Teams to yourself) and save it there as {f} in the Terminal folder."});
+/* 18.12.2026: lagre-boksen på iPad: 1) Lagre fil → Save to Files, 2) OneDrive › Mine filer › Arkiver,
+   3) Filer-appen, hold på fila → Flytt → Terminal-mappa › iPad. Meldingen etter lagring sier det samme. */
+Object.assign(TEKST.no, {
+ iBTittel:"Slik lagrer du i OneDrive", iBFil:"Fila som lagres:",
+ iB1:"Trykk <b>Lagre fil</b> → <b>Arkiver i Filer</b> (Save to Files).",
+ iB2:"Velg <b>OneDrive › Mine filer</b> (<u>ikke</u> Terminal-mappa) › <b>Arkiver</b>.",
+ iB3:"Åpne <b>Filer-appen</b>, hold på fila <b>{navn}.json</b> og velg <b>Flytt</b> → <b>BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>.",
+ mLagretIpad:"<b>{f}</b> er lagret i OneDrive (Mine filer). Flytt den nå: <b>Filer-appen › hold på fila › Flytt › BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>. Så <b>Les inn fra plukkbrett</b> på PC-en."});
+Object.assign(TEKST.pl, {
+ iBTittel:"Jak zapisać w OneDrive", iBFil:"Zapisywany plik:",
+ iB1:"Naciśnij <b>Zapisz plik</b> → <b>Zachowaj w Plikach</b> (Save to Files).",
+ iB2:"Wybierz <b>OneDrive › Moje pliki</b> (<u>nie</u> folder Terminal) › <b>Zachowaj</b>.",
+ iB3:"Otwórz aplikację <b>Pliki</b>, przytrzymaj plik <b>{navn}.json</b> i wybierz <b>Przenieś</b> → <b>BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>.",
+ mLagretIpad:"Zapisano <b>{f}</b> w OneDrive (Moje pliki). Teraz go przenieś: <b>aplikacja Pliki › przytrzymaj plik › Przenieś › BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>. Potem <b>Les inn fra plukkbrett</b> na komputerze."});
+Object.assign(TEKST.uk, {
+ iBTittel:"Як зберегти в OneDrive", iBFil:"Файл, що зберігається:",
+ iB1:"Натисніть <b>Зберегти файл</b> → <b>Зберегти у Файли</b> (Save to Files).",
+ iB2:"Виберіть <b>OneDrive › Мої файли</b> (<u>не</u> папку Terminal) › <b>Зберегти</b>.",
+ iB3:"Відкрийте застосунок <b>Файли</b>, утримуйте файл <b>{navn}.json</b> і виберіть <b>Перемістити</b> → <b>BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>.",
+ mLagretIpad:"<b>{f}</b> збережено в OneDrive (Мої файли). Тепер перемістіть його: <b>застосунок Файли › утримуйте файл › Перемістити › BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>. Потім <b>Les inn fra plukkbrett</b> на ПК."});
+Object.assign(TEKST.en, {
+ iBTittel:"How to save to OneDrive", iBFil:"File to be saved:",
+ iB1:"Tap <b>Save file</b> → <b>Save to Files</b>.",
+ iB2:"Choose <b>OneDrive › My Files</b> (<u>not</u> the Terminal folder) › <b>Save</b>.",
+ iB3:"Open the <b>Files app</b>, press and hold the file <b>{navn}.json</b> and choose <b>Move</b> → <b>BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>.",
+ mLagretIpad:"<b>{f}</b> is saved in OneDrive (My Files). Now move it: <b>Files app › press and hold the file › Move › BBS- Drift-Terminal - Plukkrekkefølge › iPad</b>. Then <b>Les inn fra plukkbrett</b> on the PC."});
 const IPAD = document.documentElement.classList.contains("ipad");
 const SPRAK = ["no","pl","uk","en"], SPRAK_KNAPP = {no:"NO",pl:"PL",uk:"UA",en:"EN"}, SPRAK_NAVN = {no:"Norsk",pl:"Polski",uk:"Українська",en:"English"};
 let sprak = "no";
@@ -1671,12 +1706,16 @@ $("lagre").onclick = () => {
   const ed = endrede(), nr = nummer(), nl = nyeLok();
   const liste = ed.slice(0, 40).sort((a,b) => nr[a] - nr[b]).map(o => `<li>${nr[o]}. ${esc(vare[o].navn)} <span style="color:var(--demp)">(${t("var",{n:st(o)})}${nl[o] !== vare[o].lok ? ` · ${t("lok")} ${vare[o].lok} → ${nl[o]}` : ""})</span></li>`).join("");
   $("arkboks").innerHTML = `<h2 id="arkTittel">${esc(t("lTittel",{k:data.kjede, u:data.uke}))}</h2>
+    ${IPAD ? `<div class="ipadlagre" id="ipadLagre"><h3>${t("iBTittel")}</h3>
+      <div class="filrad">${t("iBFil")}<span class="filnavn">${esc(rkNavn())}.json</span></div>
+      <ol>${["iB1","iB2","iB3"].map(k => `<li>${t(k,{navn:esc(rkNavn())})}</li>`).join("")}</ol>
+      <p class="pc">${t("iSteg4")}</p></div>` : ""}
     ${Object.keys(vare).some(uplassert) ? `<p class="melding" style="margin:0">${t("lUplassert",{n:Object.keys(vare).filter(uplassert).length, l:Object.keys(vare).filter(uplassert).map(o => esc(vare[o].navn)).join(", ")})}</p>` : ""}
     ${Object.keys(slettet).length ? `<p class="melding" style="margin:0">${t("lSlettet",{n:Object.keys(slettet).length, l:Object.keys(slettet).filter(o => vare[o]).map(o => esc(vare[o].navn)).join(", ")})}</p>` : ""}
     ${Object.keys(lagtTil).length ? `<p class="melding ok" style="margin:0">${t("lLagtTil",{n:Object.keys(lagtTil).length, l:Object.keys(lagtTil).filter(o => vare[o]).map(o => esc(vare[o].olfi + " " + vare[o].navn)).join(", ")})}</p>` : ""}
     <p style="margin:0">${ed.length ? t("lNy",{n:ed.length}) : t("lIngen")}</p>
     ${ed.length ? `<ol class="liste" style="list-style:none;padding:0">${liste}${ed.length > 40 ? `<li>${t("lFlere",{n:ed.length - 40})}</li>` : ""}</ol>` : ""}
-    <ol class="steg">${(IPAD ? ["iSteg1","iSteg2","iSteg3","iSteg4"] : ["lSteg1","lSteg2","lSteg3","lSteg4"]).map(k => `<li>${t(k,{navn:esc(rkNavn())})}</li>`).join("")}</ol>
+    ${IPAD ? "" : `<ol class="steg">${["lSteg1","lSteg2","lSteg3","lSteg4"].map(k => `<li>${t(k,{navn:esc(rkNavn())})}</li>`).join("")}</ol>`}
     ${IPAD ? (() => { const s = delingStotte(); return `<p style="margin:0;font-size:13px;color:var(--demp)">${esc(t("lDiag",{a:t(s.share ? "ja" : "nei"), b:t(s.filer ? "ja" : "nei")}))}</p>`; })() : ""}
     <div class="linje"><button class="k hoved" id="lagreNa">${t("lFil")}</button><button class="k" id="kopierNa">${t("lKopier")}</button><button class="k lenke" id="avbryt">${t("avbryt")}</button></div>`;
   $("ark").hidden = false;
