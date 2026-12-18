@@ -1287,7 +1287,7 @@ function tegnRutenett(){
       filter: IPAD ? ".piler button" : null, preventOnFilter:false,
       fallbackTolerance:4, scroll:true, scrollSensitivity:90, scrollSpeed:14, bubbleScroll:true,
       ghostClass:"sortable-ghost", chosenClass:"sortable-chosen",
-      onChoose: () => { draPagar = true; }, onUnchoose: () => { draPagar = false; sistDra = Date.now(); },
+      onChoose: () => { draPagar = true; }, onUnchoose: () => { draPagar = false; },
       onStart: () => { draPagar = true; try { navigator.vibrate && navigator.vibrate(15); } catch(e){} },
       onEnd: e => { draPagar = false; sistDra = Date.now(); if (e.oldIndex === e.newIndex) return;
         husk(); marker(e.item.dataset.olfi); orden[aktiv] = [...g.querySelectorAll("[data-olfi]")].map(k => k.dataset.olfi); endret(); }});
