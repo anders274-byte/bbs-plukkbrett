@@ -1069,6 +1069,7 @@ function ccTekst(x){ return x == null ? "–" : x > 0 && x < 0.1 ? "<0,1" : fmt1
 /* ---------- nye lokasjonsnumre: samme regel som «Les inn fra plukkbrett» på PC-en ----------
    Varer som fortsatt står i riktig rekkefølge beholder tallet sitt, de som er flyttet får tall mellom naboene. */
 function bisectLeft(a, x){ let lo = 0, hi = a.length; while (lo < hi){ const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; } return lo; }
+const LUFT = 5;   // 20.12.2026: minste avstand mellom et nytt lokasjonsnummer og naboene (samme tall i ukeplukk_gui.py)
 function minstFlytting(rang, opptatt, nedre, ovre){
   const seq = rang.slice().sort((a,b) => (a.nr - b.nr) || ((a.lok ?? 0) - (b.lok ?? 0)));
   const L = seq.map(x => x.lok), n = L.length;
@@ -1092,9 +1093,10 @@ function minstFlytting(rang, opptatt, nedre, ovre){
       if (lo == null && hi == null){ lo = nedre != null ? nedre : 0; hi = ovre != null ? ovre : lo + 10*(kk+1); }
       else if (lo == null){ lo = nedre == null ? hi - 10*(kk+1) : Math.max(nedre, hi - 10*(kk+1)); }
       else if (hi == null){ hi = ovre == null ? lo + 10*(kk+1) : Math.min(ovre, lo + 10*(kk+1)); }
+      // 20.12.2026: minst LUFT mellom nye tall og naboene (før: 1), så en vare kan legges inn imellom i OLFI
       const steg = Math.min(10, Math.floor((hi - lo) / (kk+1)));
-      nye = []; let v = lo, ok = steg >= 1;
-      for (let m = a; m < j && ok; m++){ v += steg; while (opptatt.has(v) && v < hi) v++; if (v >= hi){ ok = false; break; } nye.push(v); }
+      nye = []; let v = lo, ok = steg >= LUFT;
+      for (let m = a; m < j && ok; m++){ v += steg; while (opptatt.has(v) && v < hi) v++; if (v > hi - LUFT){ ok = false; break; } nye.push(v); }
       if (ok) break;
       if (j < n){ behold.delete(j); j++; while (j < n && !behold.has(j)) j++; }
       else if (a > 0 && behold.has(a-1)){ a--; behold.delete(a); delete ut[seq[a].key]; }
